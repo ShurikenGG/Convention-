@@ -10,6 +10,7 @@ class ConventionRepository(private val database: AppDatabase) {
     private val workerDao: WorkerDao = database.workerDao()
     private val costDao: CostEntryDao = database.costEntryDao()
     private val settlementDao: SettlementDao = database.settlementDao()
+    private val presetDao: CostPresetDao = database.costPresetDao()
 
     val activeParties: Flow<List<PartyWithTotal>> = partyDao.observeActivePartiesWithTotals()
     val workers: Flow<List<WorkerWithTotal>> = workerDao.observeWorkersWithTotals()
