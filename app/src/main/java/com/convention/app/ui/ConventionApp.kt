@@ -515,7 +515,6 @@ private fun CurrencySelector(
         DropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
-            containerColor = MaterialTheme.colorScheme.surface
         ) {
             AppCurrency.entries.forEach { option ->
                 DropdownMenuItem(

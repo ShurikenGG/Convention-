@@ -156,7 +156,7 @@ fun DetailScreen(
             // Material3 only offers Short (~4s) / Long (~10s); dismiss at 5s to match the spec.
             val timer = launch {
                 delay(5_000)
-                snackbarHostState.currentSnackbarData?.let { snackbarHostState.dismissSnackbar(it) }
+                snackbarHostState.currentSnackbarData?.dismiss()
             }
             val result = snackbarHostState.showSnackbar(
                 message = message,
@@ -237,7 +237,6 @@ fun DetailScreen(
                             DropdownMenu(
                                 expanded = showMenu,
                                 onDismissRequest = { showMenu = false },
-                                containerColor = MaterialTheme.colorScheme.surface
                             ) {
                                 DropdownMenuItem(
                                     text = { Text("Edit") },
