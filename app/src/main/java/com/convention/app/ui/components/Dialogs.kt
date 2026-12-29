@@ -74,7 +74,7 @@ private fun ConvDialog(
 }
 
 @Composable
-private fun ConvTextField(
+fun ConvTextField(
     value: String,
     onValueChange: (String) -> Unit,
     label: String,

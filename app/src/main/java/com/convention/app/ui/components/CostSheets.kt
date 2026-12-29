@@ -1,6 +1,7 @@
 package com.convention.app.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -68,7 +69,7 @@ import java.time.LocalDate
  * clears the description/unit-cost fields so the next one can be typed
  * immediately for the same day. [onDelete] is provided only when editing.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun CostEntrySheet(
     eyebrow: String,
@@ -82,7 +83,12 @@ fun CostEntrySheet(
     onDismiss: () -> Unit,
     onSave: (description: String, unitCost: Long, date: LocalDate, multiply: Boolean) -> Unit,
     onSaveAndAddAnother: ((description: String, unitCost: Long, date: LocalDate, multiply: Boolean) -> Unit)? = null,
-    onDelete: (() -> Unit)? = null
+    onDelete: (() -> Unit)? = null,
+    presets: List<CostPresetEntity> = emptyList(),
+    showPresets: Boolean = false,
+    onPresetSave: ((label: String, unitCost: Long) -> Unit)? = null,
+    onPresetUpdate: ((preset: CostPresetEntity, label: String, unitCost: Long) -> Unit)? = null,
+    onPresetDelete: ((preset: CostPresetEntity) -> Unit)? = null
 ) {
     var description by remember { mutableStateOf(initialDescription) }
     var unitCostText by remember {
@@ -91,6 +97,8 @@ fun CostEntrySheet(
     var date by remember { mutableStateOf(initialDate) }
     var multiply by remember { mutableStateOf(initialMultiplier && partyMemberCount != null) }
     var showDatePicker by remember { mutableStateOf(false) }
+    var presetToEdit by remember { mutableStateOf<CostPresetEntity?>(null) }
+    var showAddPreset by remember { mutableStateOf(false) }
 
     val unitCost = unitCostText.toLongOrNull() ?: 0L
     val canSave = description.isNotBlank() && unitCost > 0
